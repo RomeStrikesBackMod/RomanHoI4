@@ -306,16 +306,22 @@ focus_tree = {
 	focus = {
 		id = UTA_remove_rome
 		icon = GFX_focus_GRE_byzantine_themata
-		x = 3
+		x = 1
 		y = 1
-		relative_position_id = UTA_freedom_for_brazil
+		relative_position_id = UTA_haitian_democracy
 		cost = 10
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
 		}
-		prerequisite = { focus = UTA_freedom_for_brazil  } prerequisite = { focus = UTA_haitian_democracy  } prerequisite = { focus = UTA_cuban_democracy  }
+		prerequisite = { focus = UTA_haitian_democracy  }
+		prerequisite = { focus = UTA_cuban_democracy  }
 		available = {
-			NOT = { has_war = yes }
+			OR = {
+				any_neighbor_country = { tag = GUY }
+				any_allied_country = {
+					any_neighbor_country = { tag = GUY }
+				}
+			}
 			is_faction_leader = yes
 		}
 		ai_will_do = { factor = 100 }

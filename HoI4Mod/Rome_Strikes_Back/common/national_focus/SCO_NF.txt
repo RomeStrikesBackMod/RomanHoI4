@@ -561,4 +561,97 @@ focus_tree = {
 			X01 = { country_event = { id = TESB_proxy_war.1 } }
 		}
 	}
+	
+	focus = {
+		id = SCO_prepare_liberate_england
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SCO_defender_of_the_north focus = SCO_northern_alliance }
+		x = 0
+		y = 1
+		relative_position_id = SCO_northern_alliance
+		cost = 10
+		
+		available = {
+			ENG = { has_government = communism }
+			NOT = { has_government = communism }
+			NOT = { has_war_with = RUS }
+		}
+		ai_will_do = {
+			factor = 70
+		}
+
+		completion_reward = {
+			# "Prepare the Liberation of England" - only if Pindorama is communist, Scotland isn't at war with Russia, and Scotland is not communist - Gain ruling party/ideology support, stability, and political power
+		}
+	}
+	
+	focus = {
+		id = SCO_rally_northern_alliance
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SCO_prepare_liberate_england }
+		x = -2
+		y = 1
+		relative_position_id = SCO_prepare_liberate_england
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+
+		completion_reward = {
+			# If they exist, are at peace and are not fascist/communist, attempt to ally Scandinavia, any German successor states, Poland, Lithuania, Poland-Lithuania, and Kanata; chance of the target country accepting depends on similarity of ideology as Scotland (absolutist vs democratic) and relations with Scotland and their current faction owner if there is one; Kanata can additionally be bribed by being promised Alaska which will hit UTA relations with Kanata and Scotland (AI will take it though)
+		}
+	}
+
+	focus = {
+		id = SCO_mobilize_the_colonies
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SCO_prepare_liberate_england }
+		x = 0
+		y = 1
+		relative_position_id = SCO_prepare_liberate_england
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+
+		completion_reward = {
+			# Militarize Cladach Coille and New Cornwall with the same combat and production modifiers and spawn resources, troops, ships, and commanders
+		}
+	}
+	
+	focus = {
+		id = SCO_secure_foreign_support
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SCO_prepare_liberate_england }
+		x = 2
+		y = 1
+		relative_position_id = SCO_prepare_liberate_england
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+
+		completion_reward = {
+			# Militarize Cladach Coille and New Cornwall with the same combat and production modifiers and spawn resources, troops, ships, and commanders
+		}
+	}
+	
+	focus = {
+		id = SCO_coming_home
+		icon = GFX_goal_generic_improve_relations
+		prerequisite = { focus = SCO_rally_northern_alliance }
+		prerequisite = { focus = SCO_mobilize_the_colonies }
+		prerequisite = { focus = SCO_secure_foreign_support }
+		x = 0
+		y = 1
+		relative_position_id = SCO_mobilize_the_colonies
+		cost = 10
+		ai_will_do = {
+			factor = 70
+		}
+
+		completion_reward = {
+			# Militarize Cladach Coille and New Cornwall with the same combat and production modifiers and spawn resources, troops, ships, and commanders
+		}
+	}
 }
