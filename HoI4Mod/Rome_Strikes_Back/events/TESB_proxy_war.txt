@@ -1,0 +1,407 @@
+add_namespace = TESB_proxy_war
+
+
+country_event = {
+	id = TESB_proxy_war.1
+	title = TESB_proxy_war.1.t
+	desc = TESB_proxy_war.1.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.1.a
+		hidden_effect = {
+			#172 = { transfer_state_to = X01 }
+			175 = { transfer_state_to = LIB }
+			178 = { transfer_state_to = X05 }
+			216 = { transfer_state_to = GHA }
+			#576 = { transfer_state_to = X03 }
+			577 = { transfer_state_to = X04 }
+			578 = { transfer_state_to = GAM }
+			X03 = {
+				load_oob = proxy_war_X03
+			}
+			X04 = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+					last_election = "1941.1.11"
+					election_frequency = 48
+				}
+				set_popularities = {
+					communism = 100
+				}
+				add_state_core = 576
+				add_state_core = 216
+				load_oob = proxy_war_X04
+			}
+			X05 = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+					last_election = "1941.1.1"
+					election_frequency = 48
+				}
+				set_popularities = {
+					communism = 100
+				}
+				add_state_core = 172
+				add_state_core = 175
+				load_oob = proxy_war_X05
+			}
+			LIB = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1941.1.1"
+					election_frequency = 48
+				}
+				set_popularities = {
+					democratic = 100
+				}
+				load_oob = proxy_war_LIB
+			}
+			GAM = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1941.1.1"
+					election_frequency = 48
+				}
+				set_popularities = {
+					democratic = 100
+				}
+				load_oob = proxy_war_GAM
+			}
+			GHA = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1941.1.1"
+					election_frequency = 48
+				}
+				set_popularities = {
+					democratic = 100
+				}
+				load_oob = proxy_war_GHA
+			}
+			X01 = {
+				create_faction = proxy_war_colonies
+				add_to_faction = X03
+			}
+			X05 = {
+				create_faction = proxy_war_communist
+				add_to_faction = X04
+			}
+			LIB = {
+				create_faction = proxy_war_african
+				add_to_faction = GAM
+				add_to_faction = GHA
+			}
+			X01 = {
+				declare_war_on = {
+					target = X05
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = LIB
+					type = annex_everything
+				}
+			}
+			X03 = {
+				declare_war_on = {
+					target = X04
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = GHA
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = GAM
+					type = annex_everything
+				}
+			}
+			X04 = {
+				declare_war_on = {
+					target = X03
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = GHA
+					type = annex_everything
+				}
+			}
+			X05 = {
+				declare_war_on = {
+					target = X01
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = LIB
+					type = annex_everything
+				}
+			}
+			news_event = TESB_proxy_war.2
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+
+news_event = {
+	id = TESB_proxy_war.2
+	title = TESB_proxy_war.2.t
+	desc = TESB_proxy_war.2.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.2.a
+		hidden_effect = {
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.10
+	title = TESB_proxy_war.10.t
+	desc = TESB_proxy_war.10.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.10.a
+		GAM = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		GHA = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		LIB = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		X01 = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		X03 = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		X04 = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		X05 = { leave_faction = yes add_ideas = proxy_war_neutrality_idea }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.20
+	title = TESB_proxy_war.20.t
+	desc = TESB_proxy_war.20.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.20.a
+		ETH = { country_event = { id = TESB_proxy_war.21 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.21
+	title = TESB_proxy_war.21.t
+	desc = TESB_proxy_war.21.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.21.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.21.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.25
+	title = TESB_proxy_war.25.t
+	desc = TESB_proxy_war.25.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.25.a
+		ETH = { country_event = { id = TESB_proxy_war.26 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.26
+	title = TESB_proxy_war.26.t
+	desc = TESB_proxy_war.26.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.26.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.26.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.30
+	title = TESB_proxy_war.30.t
+	desc = TESB_proxy_war.30.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.30.a
+		ENG = { country_event = { id = TESB_proxy_war.31 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.31
+	title = TESB_proxy_war.31.t
+	desc = TESB_proxy_war.31.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.31.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.31.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.35
+	title = TESB_proxy_war.35.t
+	desc = TESB_proxy_war.35.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.35.a
+		ENG = { country_event = { id = TESB_proxy_war.36 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.36
+	title = TESB_proxy_war.36.t
+	desc = TESB_proxy_war.36.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.36.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.36.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.40
+	title = TESB_proxy_war.40.t
+	desc = TESB_proxy_war.40.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.40.a
+		SCO = { country_event = { id = TESB_proxy_war.41 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.41
+	title = TESB_proxy_war.41.t
+	desc = TESB_proxy_war.41.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.41.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.41.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.45
+	title = TESB_proxy_war.45.t
+	desc = TESB_proxy_war.45.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.45.a
+		SCO = { country_event = { id = TESB_proxy_war.46 } }
+	}
+}
+
+country_event = {
+	id = TESB_proxy_war.46
+	title = TESB_proxy_war.46.t
+	desc = TESB_proxy_war.46.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = TESB_proxy_war.46.a
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = TESB_proxy_war.46.b
+		FROM = { remove_ideas = proxy_war_neutrality_idea }
+		add_to_faction = FROM
+		ai_chance = {
+			base = 90
+		}
+	}
+}

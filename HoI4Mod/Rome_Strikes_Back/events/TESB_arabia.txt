@@ -1,0 +1,149 @@
+﻿add_namespace = tesb_arabia
+
+# Event for gathering allies
+country_event = {
+	id = tesb_arabia.1
+	title = tesb_arabia.1.t
+	desc = tesb_arabia.1.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = tesb_arabia.1.a
+		every_country = 
+		{
+			limit = {
+				has_idea = ARA_embracing_nationalism_idea
+				has_government = communism
+				NOT = { TAG = ROOT }
+			}
+			country_event = { id = tesb_arabia.2 }
+		}
+	}
+}
+
+country_event = {
+	id = tesb_arabia.2
+	title = tesb_arabia.2.t
+	desc = tesb_arabia.2.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = tesb_arabia.2.a
+		trigger = {
+			NOT = { FROM = { is_subject_of = ROOT } }
+		}
+		FROM = {
+			puppet = ROOT
+			country_event = { id = tesb_arabia.3 }
+		}
+	}
+	option = {
+		name = tesb_arabia.2.b
+		trigger = {
+			NOT = { FROM = { is_subject_of = ROOT } }
+		}
+		FROM = {
+			country_event = { id = tesb_arabia.4 }
+		}
+	}
+	option = {
+		name = tesb_arabia.2.c
+		trigger = {
+			FROM = { is_subject_of = ROOT }
+		} 
+	}
+}
+
+country_event = {
+	id = tesb_arabia.3
+	title = tesb_arabia.3.t
+	desc = tesb_arabia.3.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = tesb_arabia.3.a
+	}
+}
+
+country_event = {
+	id = tesb_arabia.4
+	title = tesb_arabia.4.t
+	desc = tesb_arabia.4.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	option = {
+		name = tesb_arabia.4.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}
+
+# Event for a new direction
+country_event = {
+	id = tesb_arabia.10
+	title = tesb_arabia.10.t
+	desc = tesb_arabia.10.d
+	picture = GFX_report_event_ger_civil_war
+
+	is_triggered_only = yes
+	# Choice of becoming democratic, remaining absolutist, and very chance of going fascist (affected by relations with Empire, weighted towards democracy and then absolutism)
+	option = {
+		name = tesb_arabia.10.a
+		set_politics = { ruling_party = democratic elections_allowed = yes }
+		add_popularity = { ideology = democratic popularity = 0.5 }
+		add_ideas = kamil_ibn_hisham
+		remove_ideas = royal_dictatorship_focus
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = RME
+					value > 50
+				}
+			}
+			modifier = {
+				factor = 0.5
+				has_opinion = {
+					target = RME
+					value < 0
+				}
+			}
+		}
+	}
+	option = {
+		name = tesb_arabia.10.b
+		set_politics = { ruling_party = absolutist elections_allowed = no }
+		add_popularity = { ideology = absolutist popularity = 0.5 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0.5
+				has_opinion = {
+					target = RME
+					value > 50
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = RME
+					value < 0
+				}
+			}
+		}
+	}
+	option = {
+		name = tesb_arabia.10.c
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_popularity = { ideology = fascism popularity = 0.5 }
+		remove_ideas = royal_dictatorship_focus
+		ai_chance = { base = 10 }
+	}
+}
